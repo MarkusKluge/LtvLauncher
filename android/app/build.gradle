@@ -63,7 +63,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.leanbitlab.ltvL"
+        applicationId "com.leanbitlab.ltvL.claude" // LOCAL: own id, installs next to the official app
         compileSdk 35
         minSdk 21
         targetSdk 35

@@ -27,6 +27,7 @@ void main() {
     when(appsService.isDefaultLauncher()).thenAnswer((_) async => true);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
     when(settingsService.startOnBoot).thenReturn(false);
+    when(settingsService.netflixButtonDisabled).thenReturn(true);
     when(settingsService.accentColorHex).thenReturn("7C4DFF");
 
     await tester.pumpWidget(
@@ -63,6 +64,7 @@ void main() {
     when(appsService.isDefaultLauncher()).thenAnswer((_) async => false);
     when(settingsService.appHighlightAnimationEnabled).thenReturn(true);
     when(settingsService.startOnBoot).thenReturn(false);
+    when(settingsService.netflixButtonDisabled).thenReturn(true);
     when(settingsService.accentColorHex).thenReturn("7C4DFF");
 
     await tester.pumpWidget(

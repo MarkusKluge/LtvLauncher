@@ -58,6 +58,7 @@ const String _continueWatchingHideThresholdKey = "continue_watching_hide_thresho
 const String _hiddenWatchNextProgramIdsKey = "hidden_watch_next_program_ids";
 const String _hiddenWatchNextPackagesKey = "hidden_watch_next_packages";
 const String _startOnBootKey = "start_on_boot";
+const String _netflixButtonDisabledKey = "netflix_button_disabled"; // read by LauncherAccessibilityService
 const String _showNotificationsWidgetInStatusBarKey = "show_notifications_widget_in_status_bar";
 const String _autoHideNotificationsWidgetKey = "auto_hide_notifications_widget";
 const String _appLanguageKey = "app_language";
@@ -139,6 +140,7 @@ class SettingsService extends ChangeNotifier {
   late List<String> _hiddenWatchNextProgramIds;
   late List<String> _hiddenWatchNextPackages;
   late bool _startOnBoot;
+  late bool _netflixButtonDisabled;
   late bool _showNotificationsWidgetInStatusBar;
   late bool _autoHideNotificationsWidget;
   late String _appLanguage;
@@ -198,6 +200,7 @@ class SettingsService extends ChangeNotifier {
   List<String> get hiddenWatchNextProgramIds => List.unmodifiable(_hiddenWatchNextProgramIds);
   List<String> get hiddenWatchNextPackages => List.unmodifiable(_hiddenWatchNextPackages);
   bool get startOnBoot => _startOnBoot;
+  bool get netflixButtonDisabled => _netflixButtonDisabled;
   bool get showNotificationsWidgetInStatusBar => _showNotificationsWidgetInStatusBar;
   bool get autoHideNotificationsWidget => _autoHideNotificationsWidget;
   bool get showWeatherInStatusBar => _showWeatherInStatusBar;
@@ -273,6 +276,7 @@ class SettingsService extends ChangeNotifier {
     _hiddenWatchNextProgramIds = _sharedPreferences.getStringList(_hiddenWatchNextProgramIdsKey) ?? [];
     _hiddenWatchNextPackages = _sharedPreferences.getStringList(_hiddenWatchNextPackagesKey) ?? [];
     _startOnBoot = _sharedPreferences.getBool(_startOnBootKey) ?? false;
+    _netflixButtonDisabled = _sharedPreferences.getBool(_netflixButtonDisabledKey) ?? true;
     _showNotificationsWidgetInStatusBar = _sharedPreferences.getBool(_showNotificationsWidgetInStatusBarKey) ?? true;
     _autoHideNotificationsWidget = _sharedPreferences.getBool(_autoHideNotificationsWidgetKey) ?? false;
     _appLanguage = _sharedPreferences.getString(_appLanguageKey) ?? "";
@@ -321,6 +325,7 @@ class SettingsService extends ChangeNotifier {
       _hiddenWatchNextProgramIdsKey: _hiddenWatchNextProgramIds,
       _hiddenWatchNextPackagesKey: _hiddenWatchNextPackages,
       _startOnBootKey: _startOnBoot,
+      _netflixButtonDisabledKey: _netflixButtonDisabled,
       _showNotificationsWidgetInStatusBarKey: _showNotificationsWidgetInStatusBar,
       _autoHideNotificationsWidgetKey: _autoHideNotificationsWidget,
       _appLanguageKey: _appLanguage,
@@ -632,6 +637,12 @@ class SettingsService extends ChangeNotifier {
   Future<void> setStartOnBoot(bool enabled) async {
     await _sharedPreferences.setBool(_startOnBootKey, enabled);
     _startOnBoot = enabled;
+    notifyListeners();
+  }
+
+  Future<void> setNetflixButtonDisabled(bool disabled) async {
+    await _sharedPreferences.setBool(_netflixButtonDisabledKey, disabled);
+    _netflixButtonDisabled = disabled;
     notifyListeners();
   }
 

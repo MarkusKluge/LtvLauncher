@@ -62,6 +62,7 @@ class _AccessibilityPageState extends State<AccessibilityPage> with WidgetsBindi
     LauncherState launcherState = context.watch<LauncherState>();
     SettingsService settingsService = context.watch<SettingsService>();
     bool isDefault = launcherState.isDefaultLauncher;
+    final bool german = Localizations.localeOf(context).languageCode == 'de';
 
     return Column(
       children: [
@@ -150,6 +151,25 @@ class _AccessibilityPageState extends State<AccessibilityPage> with WidgetsBindi
                   ),
                   onPressed: () => settingsService.setStartOnBoot(!settingsService.startOnBoot),
                 ),
+                const SizedBox(height: 8),
+                // LOCAL: needs the accessibility service above, which swallows the button
+                FocusableSettingsTile(
+                  leading: Icon(
+                    Icons.block,
+                    color: settingsService.netflixButtonDisabled && _accessibilityEnabled ? Colors.green : Colors.white54,
+                  ),
+                  title: Text(
+                    german ? 'Netflix-Taste sperren' : 'Block Netflix button',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  trailing: Text(
+                    settingsService.netflixButtonDisabled ? localizations.enabled : localizations.disabled,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: settingsService.netflixButtonDisabled && _accessibilityEnabled ? Colors.green : Colors.white54,
+                        ),
+                  ),
+                  onPressed: () => settingsService.setNetflixButtonDisabled(!settingsService.netflixButtonDisabled),
+                ),
                 const SizedBox(height: 16),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -195,7 +215,7 @@ class _AccessibilityPageState extends State<AccessibilityPage> with WidgetsBindi
                 borderRadius: BorderRadius.circular(4),
               ),
               child: SelectableText(
-                'adb shell settings put secure enabled_accessibility_services $packageName/$packageName.LauncherAccessibilityService',
+                'adb shell settings put secure enabled_accessibility_services $packageName/com.leanbitlab.ltvL.LauncherAccessibilityService',
                 style: const TextStyle(fontFamily: 'monospace', fontSize: 12),
               ),
             ),

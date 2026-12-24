@@ -30,6 +30,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:flauncher/l10n/app_localizations.dart';
 
+import 'claude_build_info.dart';
 import 'focusable_settings_tile.dart';
 
 class SettingsPanelPage extends StatelessWidget {
@@ -111,6 +112,7 @@ class SettingsPanelPage extends StatelessWidget {
             ),
           ),
         ),
+        const ClaudeBuildInfo(),
       ],
     );
   }
